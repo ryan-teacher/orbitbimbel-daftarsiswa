@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Orbit Bimbel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-indigo-50/30 text-slate-800 font-sans min-h-screen flex items-center justify-center p-4 relative">
+
+    <div id="customAlertModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white p-8 rounded-3xl max-w-md w-full text-center space-y-5 shadow-2xl border border-slate-100 transform scale-95 transition-all duration-300">
+            <div class="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner border border-emerald-100">
+                <i class="fa-solid fa-circle-check animate-bounce"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-extrabold text-slate-900">Pendaftaran Sukses!</h3>
+                <p id="modalMessage" class="text-xs text-slate-500 leading-relaxed">Data calon peserta didik berhasil direkam ke gerbang singgah pendaftaran Orbit. Tim Admin akan segera melakukan review berkas jadwal Anda.</p>
+            </div>
+            <button onclick="tutupModalSukses()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl text-xs uppercase tracking-wider transition-all duration-200 shadow-lg shadow-indigo-600/20 active:scale-[0.98]">
+                Mengerti & Refresh Halaman
+            </button>
+        </div>
+    </div>
+
+    <div id="errorToast" class="fixed top-5 right-5 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-xs font-semibold hidden z-50 animate-slide-in">
+        <i class="fa-solid fa-triangle-exclamation text-rose-500 text-base"></i>
+        <span id="errorMessage">Wajib memilih minimal satu hari belajar!</span>
+    </div>
+
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl shadow-indigo-100/40 border border-slate-200/60 p-6 md:p-10 space-y-8 my-6">
+        
+        <div class="text-center space-y-4">
+            <div class="flex justify-center">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-indigo-500/10 rounded-full blur-xl transform scale-120"></div>
+                    <div class="h-12 flex items-center gap-2 font-black text-2xl tracking-tighter text-indigo-900">
+                        <span class="bg-indigo-600 text-white px-3 py-1 rounded-xl shadow-md shadow-indigo-600/30">O</span>ORBIT
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-1.5">
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 bg-gradient-to-r from-indigo-950 to-indigo-800 bg-clip-text text-transparent">Formulir Pendaftaran Siswa</h1>
+                <p class="text-xs md:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">Selamat datang di Orbit Bimbel! Silakan lengkapi data calon peserta di bawah ini untuk memulai perjalanan belajar yang lebih terarah.</p>
+            </div>
+        </div>
+
+        <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-slate-100"></div>
+            <span class="flex-shrink mx-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Informasi Akademik</span>
+            <div class="flex-grow border-t border-slate-100"></div>
+        </div>
+
+        <form id="orbitSiswaForm" class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Nama Lengkap Murid</label>
+                    <input type="text" id="namaLengkap" required placeholder="Contoh: Andi Pratama" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition-all duration-200 shadow-sm text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Nama Panggilan</label>
+                    <input type="text" id="namaPanggilan" required placeholder="Contoh: Andi" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition-all duration-200 shadow-sm text-xs">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Jenjang Pendidikan</label>
+                    <div class="relative">
+                        <select id="jenjang" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition-all duration-200 cursor-pointer appearance-none shadow-sm text-xs">
+                            <option value="">-- Pilih Jenjang --</option>
+                            <option value="TK">TK / PAUD</option>
+                            <option value="SD/MI">SD / MI</option>
+                            <option value="SMP/MTs">SMP / MTs</option>
+                            <option value="SMA/SMK">SMA / SMK / MA</option>
+                            <option value="Alumni">Alumni / UTBK</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Pilihan Kelas</label>
+                    <div class="relative">
+                        <select id="kelas" required disabled class="w-full bg-slate-100 border border-slate-200 rounded-2xl p-3.5 text-slate-900 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition-all duration-200 cursor-not-allowed appearance-none shadow-sm text-xs">
+                            <option value="">Pilih jenjang terlebih dahulu</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Sistem Bimbingan / Tipe Les</label>
+                <div class="relative">
+                    <select id="sistemBimbingan" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition-all duration-200 cursor-pointer appearance-none shadow-sm text-xs">
+                        <option value="Offline (Privat / Guru Datang ke Rumah)">Offline (Privat / Guru Datang ke Rumah)</option>
+                        <option value="Online (Interaktif via Zoom Meeting)">Online (Interaktif via Zoom Meeting)</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50/40 border border-indigo-100/70 rounded-2xl p-5 space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-indigo-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                        <i class="fa-regular fa-calendar-days text-sm"></i> Pilih Hari Belajar <span class="text-[10px] lowercase text-indigo-500 font-medium">(bisa pilih lebih dari satu)</span>
+                    </label>
+                    <div class="flex flex-wrap gap-2" id="hariContainer">
+                        <button type="button" class="hari-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/20 transition-all duration-150 shadow-sm" data-value="Senin">Senin</button>
+                        <button type="button" class="hari-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/20 transition-all duration-150 shadow-sm" data-value="Selasa">Selasa</button>
+                        <button type="button" class="hari-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/20 transition-all duration-150 shadow-sm" data-value="Rabu">Rabu</button>
+                        <button type="button" class="hari-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/20 transition-all duration-150 shadow-sm" data-value="Kamis">Kamis</button>
+                        <button type="button" class="hari-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/20 transition-all duration-150 shadow-sm" data-value="Jumat">Jumat</button>
+                        <button type="button" class="hari-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/20 transition-all duration-150 shadow-sm" data-value="Sabtu">Sabtu</button>
+                        <button type="button" class="hari-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/20 transition-all duration-150 shadow-sm" data-value="Minggu">Minggu</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-indigo-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <i class="fa-regular fa-clock text-sm"></i> Preferensi Jam Belajar
+                    </label>
+                    <div class="relative">
+                        <select id="jamBelajar" class="w-full bg-white border border-slate-200 rounded-xl p-3.5 text-slate-900 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition cursor-pointer appearance-none shadow-sm text-xs">
+                            <option value="13:00 WIB (Jam 01.00 Siang)">13:00 WIB (Jam 01.00 Siang)</option>
+                            <option value="14:30 WIB (Jam 02.30 Siang)">14:30 WIB (Jam 02.30 Siang)</option>
+                            <option value="16:00 WIB (Jam 04.00 Sore)">16:00 WIB (Jam 04.00 Sore)</option>
+                            <option value="18:30 WIB (Jam 06.30 Malam)">18:30 WIB (Jam 06.30 Malam)</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex py-1 items-center">
+                <div class="flex-grow border-t border-slate-100"></div>
+                <span class="flex-shrink mx-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Kontak & Domisili</span>
+                <div class="flex-grow border-t border-slate-100"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Nama Sekolah Asal</label>
+                    <input type="text" id="namaSekolah" required placeholder="Contoh: SMAN 1 Malang" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition shadow-sm text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Nama Orang Tua / Wali</label>
+                    <input type="text" id="namaOrtu" required placeholder="Contoh: Bpk. Hermawan" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition shadow-sm text-xs">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Alamat Rumah Lengkap</label>
+                <input type="text" id="alamatRumah" required placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan, kota" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition shadow-sm text-xs">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">WhatsApp Murid</label>
+                    <input type="tel" id="whatsappMurid" placeholder="Contoh: 081234xxxxxx" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition shadow-sm text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">WhatsApp Wali / Orang Tua</label>
+                    <input type="tel" id="whatsappOrtu" placeholder="Contoh: 081234xxxxxx" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition shadow-sm text-xs">
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" id="submitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl transition-all duration-150 shadow-lg shadow-indigo-600/20 active:scale-[0.99] text-xs tracking-wider uppercase">
+                    KIRIM FORMULIR PENDAFTARAN SISWA
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // MAS RYAN: MASUKKAN URL DEPLOYMENT APPS SCRIPT DATABASE "A" ANDA DI SINI
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyb1ohZwEImEfgGvxnr4pHwex4gJHvbX-2IYqqdvxxoHryHHC5NojhyldSPJjy41VGu/exec";
+
+        // --- DROPDOWN KELAS DINAMIS ---
+        const jenjangSelect = document.getElementById('jenjang');
+        const kelasSelect = document.getElementById('kelas');
+
+        const opsiKelas = {
+            "TK": ["TK A", "TK B / PAUD"],
+            "SD/MI": ["Kelas 1 SD", "Kelas 2 SD", "Kelas 3 SD", "Kelas 4 SD", "Kelas 5 SD", "Kelas 6 SD"],
+            "SMP/MTs": ["Kelas 7 SMP", "Kelas 8 SMP", "Kelas 9 SMP"],
+            "SMA/SMK": ["Kelas 10 SMA/SMK", "Kelas 11 SMA/SMK", "Kelas 12 SMA/SMK"],
+            "Alumni": ["Gap Year / Persiapan UTBK"]
+        };
+
+        jenjangSelect.addEventListener('change', function() {
+            const valJenjang = this.value;
+            kelasSelect.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+            
+            if (valJenjang && opsiKelas[valJenjang]) {
+                kelasSelect.disabled = false;
+                kelasSelect.classList.remove('bg-slate-100', 'cursor-not-allowed');
+                kelasSelect.classList.add('bg-slate-50');
+                
+                opsiKelas[valJenjang].forEach(kls => {
+                    const opt = document.createElement('option');
+                    opt.value = kls;
+                    opt.textContent = kls;
+                    kelasSelect.appendChild(opt);
+                });
+            } else {
+                kelasSelect.disabled = true;
+                kelasSelect.classList.add('bg-slate-100', 'cursor-not-allowed');
+                kelasSelect.classList.remove('bg-slate-50');
+                kelasSelect.innerHTML = '<option value="">Pilih jenjang terlebih dahulu</option>';
+            }
+        });
+
+        // --- MULTI-SELECT HARI BELAJAR ---
+        const selectedHari = new Set();
+        document.querySelectorAll('.hari-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.getAttribute('data-value');
+                if (selectedHari.has(value)) {
+                    selectedHari.delete(value);
+                    button.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'hover:bg-indigo-700');
+                    button.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                } else {
+                    selectedHari.add(value);
+                    button.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                    button.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'hover:bg-indigo-700');
+                }
+            });
+        });
+
+        // --- MANAJEMEN NOTIFIKASI KUSTOM ---
+        function tunjukkanError(pesan) {
+            const toast = document.getElementById('errorToast');
+            document.getElementById('errorMessage').innerText = pesan;
+            toast.classList.remove('hidden');
+            setTimeout(() => { toast.classList.add('hidden'); }, 4000);
+        }
+
+        function bukaModalSukses() {
+            document.getElementById('customAlertModal').classList.remove('hidden');
+        }
+
+        function tutupModalSukses() {
+            document.getElementById('customAlertModal').classList.add('hidden');
+            window.location.reload();
+        }
+
+        // --- PROSES SUBMIT AJAX ---
+        document.getElementById('orbitSiswaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (selectedHari.size === 0) {
+                tunjukkanError('Silakan pilih minimal satu hari belajar terlebih dahulu!');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.className = "w-full bg-slate-100 text-slate-400 font-bold py-4 rounded-2xl cursor-not-allowed text-center text-xs tracking-wider uppercase border border-slate-200 shadow-inner";
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin text-indigo-500 mr-2"></i> Mengirim berkas ke database singgah...`;
+
+            const formatWA = (num) => {
+                let clean = num.trim();
+                if (clean.startsWith('0')) { return '62' + clean.slice(1); }
+                if (clean.startsWith('+62')) { return clean.slice(1); }
+                return clean;
+            };
+
+            const payload = {
+                targetSheet: "Siswa",
+                tanggalDaftar: new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' }),
+                namaLengkap: document.getElementById('namaLengkap').value,
+                namaPanggilan: document.getElementById('namaPanggilan').value,
+                jenjang: `${document.getElementById('jenjang').value} (${document.getElementById('kelas').value})`,
+                sistemBimbingan: document.getElementById('sistemBimbingan').value,
+                hariBelajar: Array.from(selectedHari).join(', '),
+                jamBelajar: document.getElementById('jamBelajar').value,
+                namaSekolah: document.getElementById('namaSekolah').value,
+                namaOrtu: document.getElementById('namaOrtu').value,
+                alamatRumah: document.getElementById('alamatRumah').value,
+                whatsappMurid: formatWA(document.getElementById('whatsappMurid').value),
+                whatsappOrtu: formatWA(document.getElementById('whatsappOrtu').value)
+            };
+
+            try {
+                await fetch(GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Mode aman bypass CORS Google
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                bukaModalSukses();
+            } catch (error) {
+                tunjukkanError('Koneksi sibuk. Silakan periksa jaringan internet Anda.');
+                btn.disabled = false;
+                btn.className = "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl transition shadow-lg text-xs tracking-wider uppercase";
+                btn.textContent = "KIRIM FORMULIR PENDAFTARAN SISWA";
+            }
+        });
+    </script>
+</body>
+</html>
